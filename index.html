@@ -236,7 +236,7 @@
       <p class="lede">
         Medical anthropologist. I study how data, software and digital infrastructures
         reshape care, bodies and the governance of health.
-        <span class="ask"><span>Need one of my texts? Just <a href="mailto:matteo.valoncini2@unibo.it?subject=Request%20for%20a%20text">write to me</a>.</span></span>
+        <span class="ask"><span>Need one of my texts? Just <a class="eml" href="#contact" data-s="Request for a text">write to me</a>.</span></span>
       </p>
       <div class="meta">
         <div><span>Now</span><span>Research Fellow, Primary &amp; Chronic Care Governance — Emilia-Romagna Region</span></div>
@@ -280,7 +280,7 @@
   <section id="publications">
     <div class="label"><div class="label-inner"><b>03</b>Publications<i>what I’ve written</i></div></div>
     <div>
-      <p class="ask" style="margin:0 0 32px;max-width:none"><span>Can’t access a text? Just <a href="mailto:matteo.valoncini2@unibo.it?subject=Request%20for%20a%20text">write to me</a>.</span></p>
+      <p class="ask" style="margin:0 0 32px;max-width:none"><span>Can’t access a text? Just <a class="eml" href="#contact" data-s="Request for a text">write to me</a>.</span></p>
       <h3>Journal articles</h3>
       <div class="list">
         <div class="entry">
@@ -431,7 +431,7 @@
     <div>
       <h2 class="contact-h">Let’s <em>talk.</em></h2>
       <p style="color:var(--grey);max-width:52ch">Questions about my research, a collaboration, a panel, or a copy of one of my texts: I’m always happy to hear from you.</p>
-      <p class="contact-big" style="margin-top:24px"><a href="mailto:matteo.valoncini2@unibo.it">matteo.valoncini2@unibo.it</a></p>
+      <p class="contact-big" style="margin-top:24px"><a class="eml eml-show" href="#contact">matteo.valoncini2 [at] unibo [dot] it</a></p>
       <div class="links">
         <a href="https://www.linkedin.com/in/matteo-valoncini-805742120/">LinkedIn</a>
         <a href="https://orcid.org/0009-0001-8827-1213">ORCID</a>
@@ -528,6 +528,15 @@
     cancelAnimationFrame(raf);
     if (e.isIntersecting) loop();
   }).observe(hero);
+
+  /* ---- email assembled in the browser, never written in the page source ---- */
+  const eml = ['it', 'unibo', 'matteo.valoncini2'];
+  const addr = eml[2] + String.fromCharCode(64) + eml[1] + '.' + eml[0];
+  document.querySelectorAll('a.eml').forEach(a => {
+    const subj = a.dataset.s ? '?subject=' + encodeURIComponent(a.dataset.s) : '';
+    a.href = 'mai' + 'lto:' + addr + subj;
+    if (a.classList.contains('eml-show')) a.textContent = addr;
+  });
 
   /* ---- scroll progress line ---- */
   const bar = document.querySelector('.progress');
