@@ -1,0 +1,622 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Matteo Valoncini — Medical Anthropologist</title>
+  <meta name="description" content="Matteo Valoncini, medical anthropologist (PhD, University of Bologna). Research on the digitisation and datafication of healthcare, algorithmic governmentality, AI and epistemic inequalities, chronic care governance.">
+  <meta property="og:title" content="Matteo Valoncini — Medical Anthropologist">
+  <meta property="og:description" content="Ethnography of data, digital health and care governance. Publications, activities and CV.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f7f5f0;
+      --paper: #fbfaf6;
+      --ink: #1a1815;
+      --grey: #6f6b64;
+      --rule: #1a1815;
+      --hair: #e0dcd3;
+      --serif: "Instrument Serif", "Times New Roman", serif;
+      --sans: "IBM Plex Sans", system-ui, sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, monospace;
+      --maxw: 1040px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--bg); color: var(--ink);
+      font-family: var(--sans); font-size: 16.5px; line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    ::selection { background: var(--ink); color: var(--bg); }
+    a {
+      color: inherit; text-decoration: none;
+      background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+      transition: background-size .35s ease, color .2s;
+    }
+    a:hover { background-size: 100% 100%; color: var(--bg); }
+    .bar a, .links a { background: none; }
+
+    .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+
+    /* top bar */
+    .bar {
+      position: sticky; top: 0; z-index: 10; background: var(--bg);
+      border-bottom: 1px solid var(--rule);
+    }
+    .bar .wrap {
+      display: flex; justify-content: space-between; align-items: center;
+      height: 52px; font-size: 14px;
+    }
+    .bar .mark { font-family: var(--serif); font-size: 1.25rem; font-style: italic; }
+    .bar nav { display: flex; gap: 24px; }
+    .bar nav a { color: var(--grey); transition: color .2s; position: relative; }
+    .bar nav a:hover { color: var(--ink); }
+    .bar nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 1px; background: var(--ink); transform: scaleX(0); transition: transform .3s ease; }
+    .bar nav a:hover::after { transform: scaleX(1); }
+
+    /* hero */
+    .hero {
+      position: relative; min-height: calc(100vh - 52px);
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding: 96px 0 56px; border-bottom: 1px solid var(--rule);
+    }
+    #field {
+      position: absolute; top: 0; left: 50%; width: 100vw; height: 100%; transform: translateX(-50%);
+      z-index: 0; pointer-events: none;
+    }
+    .hero > h1, .hero > .hero-grid { position: relative; z-index: 1; }
+    .hero h1, .lede, .hello { text-shadow: 0 0 22px var(--bg), 0 0 6px var(--bg), 0 0 2px var(--bg); }
+    .hello { position: relative; z-index: 1; font-family: var(--serif); font-style: italic; font-size: clamp(1.3rem, 2.4vw, 1.7rem); margin: 0 0 6px; color: var(--grey); }
+    .meta { background: var(--bg); }
+    .ask {
+      display: inline-flex; align-items: center; gap: 12px; margin-top: 26px; padding: 10px 18px 10px 12px;
+      font-family: var(--sans); font-size: 14.5px; line-height: 1.45; text-shadow: none;
+      background: var(--paper); border: 1px solid var(--ink); border-radius: 999px;
+    }
+    .ask::before {
+      content: "✉"; display: inline-grid; place-items: center; width: 28px; height: 28px; flex-shrink: 0;
+      border-radius: 50%; background: var(--ink); color: var(--bg); font-size: 13px;
+    }
+    .scroll-cue {
+      position: absolute; right: 0; top: 40px; z-index: 1;
+      font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: .06em;
+      writing-mode: vertical-rl; display: flex; align-items: center; gap: 12px;
+    }
+    .scroll-cue::after { content: ""; width: 1px; height: 72px; background: var(--ink); animation: cue 2.4s ease-in-out infinite; transform-origin: top; }
+    @keyframes cue { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
+
+    /* progress line */
+    .progress { position: fixed; top: 51px; left: 0; height: 2px; width: 100%; background: var(--ink); transform: scaleX(0); transform-origin: left; z-index: 11; }
+
+    /* lines drawing in on scroll */
+    section { border-bottom: none !important; position: relative; }
+    section::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--ink);
+      transform: scaleX(0); transform-origin: left; transition: transform 1.4s cubic-bezier(.7,0,.2,1);
+    }
+    section.in::after { transform: scaleX(1); }
+    .entry, .themes li { position: relative; border-top-color: transparent !important; }
+    .entry::before, .themes li::after {
+      content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 1px; background: var(--hair);
+      transform: scaleX(0); transform-origin: left; transition: transform 1s cubic-bezier(.7,0,.2,1) var(--d, 0s);
+    }
+    .in .entry::before, .in .themes li::after { transform: scaleX(1); }
+    .entry { transition: padding-left .35s ease, background .35s ease; }
+    .entry:hover { padding-left: 12px; background: var(--paper); }
+    .entry:hover::before { background: var(--ink); }
+    .label b::after {
+      content: ""; display: block; height: 1px; background: var(--ink); width: 0; margin-top: 10px;
+      transition: width 1.2s cubic-bezier(.7,0,.2,1) .2s;
+    }
+    .in .label b::after { width: 48px; }
+    .motif {
+      display: block; width: min(340px, 70%); height: 96px; margin: 48px 0 0 auto;
+      opacity: 0; transform: translateX(24px); transition: opacity 1.2s ease .3s, transform 1.2s cubic-bezier(.2,.7,.2,1) .3s;
+    }
+    .in .motif { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) { .motif { opacity: 1; transform: none; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      section::after, .entry::before, .themes li::after { transform: scaleX(1); transition: none; }
+      .label b::after { width: 48px; transition: none; }
+      .scroll-cue::after { animation: none; }
+    }
+    .hero h1 {
+      font-family: var(--serif); font-weight: 400;
+      font-size: clamp(3.4rem, 11vw, 8.5rem); line-height: .92; letter-spacing: -.02em;
+      margin: 0 0 40px;
+    }
+    .hero h1 em { font-style: italic; }
+    .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: end; }
+    .lede { font-family: var(--serif); font-size: clamp(1.35rem, 2.4vw, 1.75rem); line-height: 1.3; margin: 0; }
+    .meta { font-size: 14.5px; line-height: 1.6; }
+    .meta div { display: flex; gap: 16px; border-top: 1px solid var(--hair); padding: 9px 0; }
+    .meta div:last-child { border-bottom: 1px solid var(--hair); }
+    .meta span:first-child { color: var(--grey); width: 88px; flex-shrink: 0; font-family: var(--mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: .04em; padding-top: 2px; }
+
+    /* sections */
+    section { display: grid; grid-template-columns: 220px 1fr; gap: 48px; padding: 56px 0; border-bottom: 1px solid var(--rule); scroll-margin-top: 48px; }
+    .label { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+    .label b { display: block; font-weight: 400; color: var(--grey); margin-bottom: 4px; }
+    .label i { display: block; font-family: var(--serif); font-size: 1.2rem; text-transform: none; letter-spacing: 0; color: var(--grey); margin-top: 6px; }
+    .label-inner { position: sticky; top: 72px; }
+    h3 {
+      font-family: var(--mono); font-weight: 400; font-size: 12px; text-transform: uppercase;
+      letter-spacing: .04em; color: var(--grey); margin: 40px 0 8px;
+    }
+    h3:first-child { margin-top: 0; }
+    p { margin: 0 0 1em; max-width: 64ch; }
+
+    /* research themes */
+    .themes { list-style: none; margin: 0; padding: 0; counter-reset: t; }
+    .themes li {
+      counter-increment: t; display: grid; grid-template-columns: 40px 1fr; gap: 8px;
+      padding: 18px 0; border-top: 1px solid var(--hair);
+    }
+    .themes li:last-child { border-bottom: 1px solid var(--hair); }
+    .themes li::before { content: counter(t, decimal-leading-zero); font-family: var(--mono); font-size: 12px; padding-top: 6px; }
+    .themes strong { font-family: var(--serif); font-weight: 400; font-size: 1.45rem; line-height: 1.2; display: block; margin-bottom: 4px; }
+    .themes span { color: var(--grey); font-size: 15px; }
+
+    /* entries (pubs, positions, talks) */
+    .entry { display: grid; grid-template-columns: 64px 1fr; gap: 16px; padding: 14px 0; border-top: 1px solid var(--hair); }
+    .list .entry:last-child { border-bottom: 1px solid var(--hair); }
+    .y { font-family: var(--mono); font-size: 12.5px; padding-top: 3px; }
+    .t { font-weight: 500; }
+    .t.serif { font-family: var(--serif); font-weight: 400; font-size: 1.3rem; line-height: 1.25; }
+    .d { color: var(--grey); font-size: 14.5px; }
+    .d em, .t em { font-style: italic; }
+    .tag {
+      display: inline-block; font-family: var(--mono); font-size: 10.5px; text-transform: uppercase;
+      letter-spacing: .04em; border: 1px solid var(--ink); padding: 0 6px; margin-left: 6px; vertical-align: 2px;
+    }
+    .pl { font-family: var(--mono); font-size: 12px; margin-top: 4px; }
+    .pl a + a { margin-left: 14px; }
+
+    .photo { margin: 36px 0 0; max-width: 460px; }
+    .photo img { display: block; width: 100%; height: auto; border: 1px solid var(--ink); filter: contrast(1.02); }
+    .photo figcaption { margin-top: 10px; font-size: 14px; color: var(--grey); display: flex; gap: 14px; }
+    .photo figcaption span { font-family: var(--mono); font-size: 12px; color: var(--ink); padding-top: 2px; }
+    /* contact */
+    .contact-big { font-family: var(--serif); font-size: clamp(1.8rem, 4.5vw, 3rem); line-height: 1.1; margin: 0 0 24px; }
+    .contact-h { font-family: var(--serif); font-weight: 400; font-size: clamp(2.6rem, 7vw, 5rem); line-height: 1; margin: 0 0 16px; }
+    .contact-h em { font-style: italic; }
+    .contact-big a { text-decoration-thickness: 1px; }
+    .links { display: flex; flex-wrap: wrap; }
+    .links a {
+      font-family: var(--sans); font-size: 14px; border: 1px solid var(--ink); border-radius: 999px;
+      padding: 8px 18px; margin: 0 8px 8px 0; transition: background .25s, color .25s;
+    }
+    .links a:hover { background: var(--ink); color: var(--bg); }
+    .links a::after { content: " ↗"; }
+
+    footer .wrap {
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+      padding-top: 20px; padding-bottom: 40px; font-family: var(--mono); font-size: 11.5px; color: var(--grey);
+    }
+
+    @media (max-width: 760px) {
+      .bar nav { display: none; }
+      .hero { padding: 56px 0 40px; min-height: calc(100svh - 48px); }
+      .scroll-cue { display: none; }
+      .hero-grid { grid-template-columns: 1fr; gap: 32px; }
+      section { grid-template-columns: 1fr; gap: 20px; padding: 40px 0; }
+      .label-inner { position: static; }
+      .entry { grid-template-columns: 52px 1fr; gap: 12px; }
+      .wrap { padding: 0 16px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="progress" aria-hidden="true"></div>
+<div class="bar">
+  <div class="wrap">
+    <a class="mark" href="#top">Matteo Valoncini</a>
+    <nav>
+      <a href="#research">Research</a>
+      <a href="#publications">Publications</a>
+      <a href="#activities">Activities</a>
+      <a href="#cv">CV</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</div>
+
+<main class="wrap" id="top">
+
+  <header class="hero">
+    <canvas id="field" aria-hidden="true"></canvas>
+    <div class="scroll-cue">Scroll</div>
+    <h1>Matteo<br><em>Valoncini</em></h1>
+    <div class="hero-grid">
+      <p class="lede">
+        Medical anthropologist. I study how data, software and digital infrastructures
+        reshape care, bodies and the governance of health.
+        <span class="ask"><span>Need one of my texts? Just <a href="mailto:matteo.valoncini2@unibo.it?subject=Request%20for%20a%20text">write to me</a>.</span></span>
+      </p>
+      <div class="meta">
+        <div><span>Now</span><span>Research Fellow, Primary &amp; Chronic Care Governance — Emilia-Romagna Region</span></div>
+        <div><span>PhD</span><span>Global Histories, Cultures, and Politics — University of Bologna, 2025</span></div>
+        <div><span>Network</span><span>Board member, Medical Anthropology Europe (EASA)</span></div>
+        <div><span>Based in</span><span>Bologna, Italy</span></div>
+      </div>
+    </div>
+  </header>
+
+  <section id="about">
+    <div class="label"><div class="label-inner"><b>01</b>About<i>a bit about me</i></div></div>
+    <div>
+      <p>
+        I am a medical anthropologist interested in what happens to care when it becomes data.
+        Moving between medical anthropology, Science and Technology Studies and Critical Data
+        Studies, I spent my PhD at the University of Bologna inside general practice clinics in
+        Emilia-Romagna, following electronic medical records as they quietly shape bodies,
+        identities and the ways health is governed. During my PhD I also spent a research
+        training period at McGill University in Montréal, supported by a Marco Polo scholarship.
+      </p>
+      <p>
+        Today I carry this work closer to policy. As a Research Fellow with the Emilia-Romagna
+        Region, I study how chronic care pathways are designed and governed in primary care.
+        With the <a href="https://centri.unibo.it/csi/en">Centre for International and Intercultural Health (CSI)</a> of the University of Bologna, I am also researching home care and equity
+        in services for older adults in the Rimini district.
+      </p>
+    </div>
+  </section>
+
+  <section id="research">
+    <div class="label"><div class="label-inner"><b>02</b>Research<i>what I work on</i></div></div>
+    <div><ul class="themes">
+      <li><div><strong>Digitisation and datafication of general practice</strong><span>Electronic medical records, algorithmic identities, variable ontologies, re-medicalisation of care.</span></div></li>
+      <li><div><strong>AI in healthcare and epistemic inequalities</strong><span>Medical pluralism, the politics of knowledge in global health, infrastructures of recognition.</span></div></li>
+      <li><div><strong>Governance of chronic and community care</strong><span>Primary care pathways, home care for older adults, the socio-technical production of fragility in welfare services.</span></div></li>
+      <li><div><strong>Health inequalities and action-research</strong><span>Primary Health Care, community development and urban welfare in Bologna.</span></div></li>
+    </ul></div>
+  </section>
+
+  <section id="publications">
+    <div class="label"><div class="label-inner"><b>03</b>Publications<i>what I’ve written</i></div></div>
+    <div>
+      <p class="ask" style="margin:0 0 32px;max-width:none"><span>Can’t access a text? Just <a href="mailto:matteo.valoncini2@unibo.it?subject=Request%20for%20a%20text">write to me</a>.</span></p>
+      <h3>Journal articles</h3>
+      <div class="list">
+        <div class="entry">
+          <div class="y">2026</div>
+          <div>
+            <div class="t serif">Tracing Data in General Practice Clinics: Healthcare Governance and Algorithmic Governmentality</div>
+            <div class="d"><em>Archivio Antropologico Mediterraneo</em>, XXIX, 28(1).</div>
+            <div class="pl"><a href="http://journals.openedition.org/aam/12128">Read online</a></div>
+          </div>
+        </div>
+        <div class="entry">
+          <div class="y">2025</div>
+          <div>
+            <div class="t serif">Corpi, digitalizzazione e datificazione: la generazione sociotecnica delle ontologie variabili</div>
+            <div class="d">[Bodies, Digitization, and Datafication: The Socio-Technical Generation of Variable Ontologies] · <em>AM. Rivista della Società italiana di antropologia medica</em>, 26(60): 167–199.</div>
+            <div class="pl"><a href="https://www.amantropologiamedica.unipg.it/index.php/am/article/view/756">Read online</a></div>
+          </div>
+        </div>
+        <div class="entry">
+          <div class="y">2023</div>
+          <div>
+            <div class="t serif">Community development and health promotion in contemporary policy: results from an action-research project in Bologna (Italy)</div>
+            <div class="d">Bodini, C., Consoloni, M., D’Avanzo, V., Da Mosto, D., Gerotto, S., Giaimo, S., Girardi, F., Mammana, L., Riccio, M., <strong>Valoncini, M.</strong> · <em>Community Development Journal</em>, 58(4): 614–633.</div>
+            <div class="pl"><a href="https://doi.org/10.1093/cdj/bsad019">DOI</a></div>
+          </div>
+        </div>
+      </div>
+
+      <h3>Edited special issue &amp; editorial</h3>
+      <div class="list">
+        <div class="entry">
+          <div class="y">2026</div>
+          <div>
+            <div class="t serif">Pluralism in Medical Practice: Situated Knowledge, Decolonial Praxis, and the Ethnography of Care</div>
+            <div class="d">Liu, X., <strong>Valoncini, M.</strong> (eds.) · Special issue, <em>Archivio Antropologico Mediterraneo</em>, XXIX, 28(1).</div>
+            <div class="pl"><a href="https://journals.openedition.org/aam/11501">Issue</a><a href="https://doi.org/10.4000/16cf1">DOI</a></div>
+          </div>
+        </div>
+        <div class="entry">
+          <div class="y">2026</div>
+          <div>
+            <div class="t serif">Domesticating Differences: Medical Pluralism, Epistemic Hierarchies, and the Politics of Knowledge in Global Health</div>
+            <div class="d">Liu, X., <strong>Valoncini, M.</strong> · Editorial, <em>Archivio Antropologico Mediterraneo</em>, XXIX, 28(1).</div>
+            <div class="pl"><a href="https://journals.openedition.org/aam/11501">Read in the issue</a></div>
+          </div>
+        </div>
+      </div>
+
+      <h3>Book chapters</h3>
+      <div class="list">
+        <div class="entry">
+          <div class="y">2026</div>
+          <div>
+            <div class="t serif">Tackling health inequalities and rethinking care: insights from an action-research project in Bologna<span class="tag">Forthcoming</span></div>
+            <div class="d">Consoloni, M., <strong>Valoncini, M.</strong> · In Isetti, G., Messner, A., Pechlaner, H., Piras, E. (eds.), <em>Care and Sustainability: Grounding Transformative Change</em>, Routledge.</div>
+          </div>
+        </div>
+        <div class="entry">
+          <div class="y">2026</div>
+          <div>
+            <div class="t serif">Tra efficienza ed efficacia: la governance digitale e la ri-medicalizzazione della pratica medica</div>
+            <div class="d">In Costantini, O., Caroselli, S. (eds.), <em>Nuove vie della medicalizzazione</em>, CISU, Roma, pp. 63–119.</div>
+          </div>
+        </div>
+        <div class="entry">
+          <div class="y">2023</div>
+          <div>
+            <div class="t serif">Lezioni dalla sindemia: integrazione, prossimità e partecipazione per promuovere equità e salute</div>
+            <div class="d">Bodini, C., Consoloni, M., D’Avanzo, V., Giaimo, S., <strong>Valoncini, M.</strong> · In Castrignanò, M., Rimondi, T. (eds.), <em>Bologna dopo la pandemia</em>, FrancoAngeli, pp. 68–85.</div>
+            <div class="pl"><a href="https://library.oapen.org/handle/20.500.12657/60518">Open access book</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="activities">
+    <div class="label"><div class="label-inner"><b>04</b>Activities</div></div>
+    <div>
+      <h3>Academic service</h3>
+      <div class="list">
+        <div class="entry"><div class="y">2025–</div><div><div class="t">Board member, Medical Anthropology Europe (MAE / EASA)</div><div class="d">Term 2025–2027; previously MAYS representative on the board (2024).</div></div></div>
+        <div class="entry"><div class="y">2023–25</div><div><div class="t">Co-coordinator, Medical Anthropology Young Scholars (MAYS / EASA)</div><div class="d">Co-organiser of the 15th (Bologna 2024) and 16th (Tilburg 2025) MAYS Annual Meetings.</div></div></div>
+        <div class="entry"><div class="y">2025</div><div><div class="t">Member of the Scientific Committee, MAE Conference Vienna 2025</div><div class="d">Medical Anthropology Europe Conference “Redefinitions of Health and Well-being”, Vienna, 16–19 September.</div></div></div>
+        <div class="entry"><div class="y">2024–</div><div><div class="t">Editorial Board, <em>Antropologia e Teatro</em></div></div></div>
+      </div>
+
+      <h3>Conferences co-organised</h3>
+      <div class="list">
+        <div class="entry"><div class="y">2025</div><div><div class="t">V Convegno SIAM — Antropologia e diritto alla salute</div><div class="d">Italian Society of Medical Anthropology · Bologna, 16–18 January · Organising committee.</div></div></div>
+        <div class="entry"><div class="y">2025</div><div><div class="t">16th MAYS Annual Meeting</div><div class="d">Medical Anthropology Young Scholars (EASA) · Tilburg, 30 June – 2 July · Co-organiser.</div></div></div>
+        <div class="entry"><div class="y">2024</div><div><div class="t">15th MAYS Annual Meeting</div><div class="d">Medical Anthropology Young Scholars (EASA) · Bologna, 9–11 July · Co-organiser.</div></div></div>
+      </div>
+
+      <h3>Panels &amp; plenaries organised</h3>
+      <div class="list">
+        <div class="entry"><div class="y">2026</div><div><div class="t">Epistemic inequalities and global perspectives of medical anthropology’s interrogation of AI in healthcare</div><div class="d">Panel · EASA Biennial Conference, Poznań. Also chair of the MAYS panel.</div></div></div>
+        <div class="entry"><div class="y">2025</div><div><div class="t">[MAYS] Method, Power, and Plurality: Repositioning Medical Anthropology for New Challenges<span class="tag">Plenary</span></div><div class="d">MAYS plenary session, organiser and chair · Medical Anthropology Europe Conference “Redefinitions of Health and Well-being”, Vienna, 16–19 September.</div></div></div>
+        <div class="entry"><div class="y">2024</div><div><div class="t">MAYS panels at EASA Barcelona, EASST-4S Amsterdam and Anthropology &amp; Education London</div><div class="d">Panel organiser; also chair in Amsterdam.</div></div></div>
+        <div class="entry"><div class="y">2023</div><div><div class="t">Narrating the uncertainty of digitalised health and illness</div><div class="d">Panel · 16th SIEF Congress, Brno.</div></div></div>
+      </div>
+
+      <h3>Selected talks</h3>
+      <div class="list">
+        <div class="entry"><div class="y">2025</div><div><div class="t">Algorithmic identities and the digitalization of care: an ethnography of General Practice in Italy</div><div class="d">Medical Anthropology Europe Conference, Vienna.</div></div></div>
+        <div class="entry"><div class="y">2023</div><div><div class="t">From outpatient clinic to health policy, an ethnography of data</div><div class="d">AAA / CASCA Annual Meeting, Toronto · Panel “Algorithmic governance in policy processes”.</div></div></div>
+        <div class="entry"><div class="y">2023</div><div><div class="t">Unveiling the Human and Non-Human Network of Healthcare in Italy: An Anthropological Research of Data in Medicine</div><div class="d">4S Annual Meeting, Honolulu.</div></div></div>
+        <div class="entry"><div class="y">2023</div><div><div class="t">Un-official care practices: ethnography of the (smart)phone life of General Practitioners</div><div class="d">ASA Conference, London.</div></div></div>
+        <div class="entry"><div class="y">2023</div><div><div class="t">La salute al centro delle politiche: lo sguardo antropologico sulle trasformazioni del welfare urbano, tra limiti e potenzialità</div><div class="d">IV Convegno SIAM — Italian Society of Medical Anthropology, Naples.</div></div></div>
+        <div class="entry"><div class="y">2022</div><div><div class="t">Tackling health inequalities in (post)pandemic times: an anthropological overview on the welfare and healthcare crisis seen through the city of Bologna (Italy)</div><div class="d">EASA Biennial Conference, Belfast.</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cv">
+    <div class="label"><div class="label-inner"><b>05</b>CV<i>the short version</i></div></div>
+    <div>
+      <h3>Positions</h3>
+      <div class="list">
+        <div class="entry"><div class="y">2026–</div><div><div class="t">Research Fellow — Governance of chronic care pathways and primary care training</div><div class="d">Emilia-Romagna Region, Territorial Care Sector · fellowship hosted by AUSL Modena (Primary Care Department).</div></div></div>
+        <div class="entry"><div class="y">2026</div><div><div class="t">Research collaborator — Home care and equity in services for older adults</div><div class="d"><a href="https://centri.unibo.it/csi/en">Centre for International and Intercultural Health (CSI)</a>, University of Bologna · Rimini district.</div></div></div>
+      </div>
+
+      <h3>Education</h3>
+      <div class="list">
+        <div class="entry"><div class="y">2025</div><div><div class="t">PhD in Global Histories, Cultures, and Politics</div><div class="d">University of Bologna · Thesis: <em>Ethnography of quantification: bodies and ontological multiplicity from healthcare management to ambulatory practices</em>.</div></div></div>
+        <div class="entry"><div class="y">2020</div><div><div class="t">MA in Cultural Anthropology and Ethnology</div><div class="d">University of Bologna · 110/110 cum laude.</div></div></div>
+        <div class="entry"><div class="y">2017</div><div><div class="t">BA in Modern Literature</div><div class="d">University of Milan.</div></div></div>
+      </div>
+
+      <h3>Grants &amp; visiting</h3>
+      <div class="list">
+        <div class="entry"><div class="y">2023</div><div><div class="t">Marco Polo Scholarship, University of Bologna — visiting at McGill University</div><div class="d">Graduate Research Trainee in Montréal (Sept 2023 – Feb 2024) · Project: “Health system digitisation in Canada and Italy: a comparative analysis of challenges and opportunities”.</div></div></div>
+        <div class="entry"><div class="y">2021</div><div><div class="t">Research Scholarship, Centre for International and Intercultural Health (CSI), University of Bologna</div><div class="d">Project: “Equity in the right to health: addressing inequalities in the city of Bologna”.</div></div></div>
+      </div>
+
+      <h3>Beyond academia</h3>
+      <div class="list">
+        <div class="entry"><div class="y">2023–26</div><div><div class="t"><a href="https://leila.srl">Leila srl</a> — Project, strategy &amp; administration</div><div class="d">Impact startup and benefit corporation building a SaaS platform for object-sharing services (circular economy, social innovation). Project and strategy coordination, plus administrative management.</div></div></div>
+        <div class="entry"><div class="y">2019–26</div><div><div class="t">Leila — La Biblioteca degli Oggetti</div><div class="d">Board member of the third-sector association behind Italy’s first library of things.</div></div></div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="label"><div class="label-inner"><b>06</b>Contact<i>say hello</i></div></div>
+    <div>
+      <h2 class="contact-h">Let’s <em>talk.</em></h2>
+      <p style="color:var(--grey);max-width:52ch">Questions about my research, a collaboration, a panel, or a copy of one of my texts: I’m always happy to hear from you.</p>
+      <p class="contact-big" style="margin-top:24px"><a href="mailto:matteo.valoncini2@unibo.it">matteo.valoncini2@unibo.it</a></p>
+      <div class="links">
+        <a href="https://www.linkedin.com/in/matteo-valoncini-805742120/">LinkedIn</a>
+        <a href="https://orcid.org/0009-0001-8827-1213">ORCID</a>
+        <a href="https://scholar.google.com/citations?user=NjImErkAAAAJ">Google Scholar</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Matteo Valoncini</span>
+    <span>Thanks for stopping by · Updated November 2026</span>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---- generative line field in the hero ---- */
+  const cv = document.getElementById('field');
+  const ctx = cv.getContext('2d');
+  const hero = cv.parentElement;
+  let W, H, dpr, t = 0;
+  const mouse = { x: -9999, y: -9999, tx: -9999, ty: -9999 };
+
+  function size() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = cv.clientWidth; H = cv.clientHeight;
+    cv.width = W * dpr; cv.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  // smooth pseudo-noise from layered sines
+  function n(x, y, z) {
+    return (Math.sin(x * 1.7 + z) * Math.cos(y * 2.3 - z * .7)
+          + Math.sin(x * 3.1 - y * 1.3 + z * 1.3) * .5
+          + Math.sin(x * .6 + y * 4.1 + z * .4) * .35) / 1.85;
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    mouse.x += (mouse.tx - mouse.x) * .08;
+    mouse.y += (mouse.ty - mouse.y) * .08;
+
+    const mob = W < 700;
+    // lines live only in the top-right corner, away from the name
+    const lines = mob ? 22 : 44;
+    const top = H * (mob ? .015 : .03), bottom = H * (mob ? .13 : .44);
+    const xStart = W * (mob ? .3 : .53);
+    const step = mob ? 5 : 7;
+
+    for (let i = 0; i < lines; i++) {
+      const k = i / (lines - 1);
+      const base = top + k * (bottom - top);
+      // staggered start: each strand enters at a slightly different point
+      const x0 = xStart + (Math.sin(i * 2.17) * .5 + .5) * W * (mob ? .2 : .14) + k * k * W * .06;
+      const span = W - x0;
+      ctx.beginPath();
+      for (let x = x0; x <= W + step; x += step) {
+        const u = (x - x0) / span;
+        const env = Math.min(1, u * 3.2) * (0.5 + u * 0.8);
+        let dy = n(x / W * 3, k * 2.2, t) * (mob ? 18 : 38) * env;
+        const mx = x - mouse.x, my = base - mouse.y;
+        dy += -Math.exp(-(mx * mx + my * my) / 8000) * 30 * Math.sign(my || 1) * env;
+        const y = base + dy;
+        x === x0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+      }
+      const a = 0.22 + 0.6 * Math.sin(Math.PI * (0.15 + k * 0.7));
+      const g = ctx.createLinearGradient(x0, 0, x0 + Math.min(220, span * .45), 0);
+      g.addColorStop(0, 'rgba(26,24,21,0)');
+      g.addColorStop(1, `rgba(26,24,21,${a.toFixed(3)})`);
+      ctx.strokeStyle = g;
+      ctx.lineWidth = i % 6 === 0 ? 1.1 : 0.7;
+      ctx.stroke();
+    }
+    t += 0.0035;
+  }
+
+  function loop() { draw(); if (!reduce) raf = requestAnimationFrame(loop); }
+  let raf;
+  size(); loop();
+  addEventListener('resize', () => { size(); if (reduce) draw(); });
+  hero.addEventListener('pointermove', e => {
+    const r = cv.getBoundingClientRect();
+    mouse.tx = e.clientX - r.left; mouse.ty = e.clientY - r.top;
+  });
+  hero.addEventListener('pointerleave', () => { mouse.tx = mouse.ty = -9999; });
+  // pause when hero is off-screen
+  new IntersectionObserver(([e]) => {
+    if (reduce) return;
+    cancelAnimationFrame(raf);
+    if (e.isIntersecting) loop();
+  }).observe(hero);
+
+  /* ---- scroll progress line ---- */
+  const bar = document.querySelector('.progress');
+  const onScroll = () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
+  };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  /* ---- lines drawing in as sections enter ---- */
+  document.querySelectorAll('section').forEach(s => {
+    s.querySelectorAll('.entry, .themes li').forEach((el, i) => el.style.setProperty('--d', (Math.min(i, 12) * 0.06) + 's'));
+  });
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { threshold: 0.08 });
+  document.querySelectorAll('section').forEach(s => io.observe(s));
+
+  /* ---- a different moving-line motif at the end of each section ---- */
+  const INK = 'rgba(26,24,21,';
+  // one family: bundles of horizontal strands, same weight and fade,
+  // each section varies only how the bundle moves
+  function bundle(c, w, h, yOf) {
+    const N = 14;
+    for (let i = 0; i < N; i++) {
+      const k = i / (N - 1);
+      c.beginPath();
+      for (let x = 0; x <= w; x += 3) {
+        const y = yOf(x / w, k, i);
+        x ? c.lineTo(x, y) : c.moveTo(x, y);
+      }
+      const g = c.createLinearGradient(0, 0, w * .35, 0);
+      g.addColorStop(0, INK + '0)');
+      g.addColorStop(1, INK + (0.2 + 0.6 * Math.sin(Math.PI * k)).toFixed(3) + ')');
+      c.strokeStyle = g; c.lineWidth = i % 5 === 0 ? 1.05 : .75; c.stroke();
+    }
+  }
+  const motifs = {
+    // strands converging into a point on the left
+    strands: (c, w, h, t) => bundle(c, w, h, (u, k, i) =>
+      h / 2 + (k - .5) * h * .8 * u + Math.sin(u * 7 + t * 1.4 + i * .5) * 5 * u),
+    // a soft pulse travelling through the bundle
+    pulse: (c, w, h, t) => bundle(c, w, h, (u, k) => {
+      const p = ((t * .18) % 1.4) - .2;
+      return h * (.12 + .76 * k) - Math.exp(-((u - p) ** 2) / .012) * 16 * Math.sin(Math.PI * k) * Math.sin(Math.PI * u);
+    }),
+    // standing wave
+    standing: (c, w, h, t) => bundle(c, w, h, (u, k) =>
+      h * (.12 + .76 * k) + Math.sin(u * Math.PI * 3) * Math.sin(t * 1.8) * 9 * Math.sin(Math.PI * u) * (.4 + k * .6)),
+    // strands opening into a fan towards the right
+    fan: (c, w, h, t) => bundle(c, w, h, (u, k, i) =>
+      h / 2 + (k - .5) * h * .85 * (1 - u * .9) * (1 + Math.sin(t * .9) * .08) + Math.sin(u * 5 - t + i) * 3 * (1 - u)),
+    // strands flowing around an invisible obstacle, like contour lines
+    contour: (c, w, h, t) => bundle(c, w, h, (u, k) => {
+      const cx = .62 + Math.sin(t * .5) * .08, d = u - cx;
+      const bump = Math.exp(-(d * d) / .02);
+      return h * (.12 + .76 * k) + (k - .5) * bump * h * .55 + Math.sin(u * 6 + t) * 2;
+    }),
+    // strands twisting into a braid
+    braid: (c, w, h, t) => bundle(c, w, h, (u, k, i) =>
+      h / 2 + Math.sin(u * 9 - t * 1.6 + i * .45) * h * .34 * Math.sin(Math.PI * u) * (.3 + .7 * Math.abs(k - .5) * 2))
+  };
+
+  const order = ['strands', 'pulse', 'standing', 'fan', 'contour', 'braid'];
+  document.querySelectorAll('section > div:last-child').forEach((col, i) => {
+    const m = document.createElement('canvas');
+    m.className = 'motif'; m.setAttribute('aria-hidden', 'true');
+    col.appendChild(m);
+    const c = m.getContext('2d'), fn = motifs[order[i % order.length]];
+    let mw, mh, run = false, mt = Math.random() * 10;
+    const fit = () => {
+      const r = Math.min(devicePixelRatio || 1, 2);
+      mw = m.clientWidth; mh = m.clientHeight;
+      m.width = mw * r; m.height = mh * r; c.setTransform(r, 0, 0, r, 0, 0);
+    };
+    const frame = () => {
+      c.clearRect(0, 0, mw, mh); c.lineWidth = .8; fn(c, mw, mh, mt);
+      mt += .016;
+      if (run && !reduce) requestAnimationFrame(frame);
+    };
+    fit(); frame();
+    addEventListener('resize', () => { fit(); frame(); });
+    new IntersectionObserver(([e]) => {
+      const was = run; run = e.isIntersecting;
+      if (run && !was && !reduce) frame();
+    }).observe(m);
+  });
+})();
+</script>
+
+</body>
+</html>
