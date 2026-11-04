@@ -431,7 +431,7 @@
     <div>
       <h2 class="contact-h">Let’s <em>talk.</em></h2>
       <p style="color:var(--grey);max-width:52ch">Questions about my research, a collaboration, a panel, or a copy of one of my texts: I’m always happy to hear from you.</p>
-      <p class="contact-big" style="margin-top:24px"><a class="eml eml-show" href="#contact">matteo.valoncini2 [at] unibo [dot] it</a></p>
+      <p class="contact-big" style="margin-top:24px"><a class="eml" href="#contact">Write to me →</a></p>
       <div class="links">
         <a href="https://www.linkedin.com/in/matteo-valoncini-805742120/">LinkedIn</a>
         <a href="https://orcid.org/0009-0001-8827-1213">ORCID</a>
@@ -535,7 +535,6 @@
   document.querySelectorAll('a.eml').forEach(a => {
     const subj = a.dataset.s ? '?subject=' + encodeURIComponent(a.dataset.s) : '';
     a.href = 'mai' + 'lto:' + addr + subj;
-    if (a.classList.contains('eml-show')) a.textContent = addr;
   });
 
   /* ---- scroll progress line ---- */
