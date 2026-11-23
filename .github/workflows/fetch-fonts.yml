@@ -1,0 +1,36 @@
+name: Fetch fonts (one-off)
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  fonts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download fonts from npm (Fontsource, SIL OFL)
+        run: |
+          mkdir -p fonts work
+          cd work
+          npm pack @fontsource/instrument-serif @fontsource/ibm-plex-sans @fontsource/ibm-plex-mono
+          for t in *.tgz; do
+            rm -rf package
+            tar -xzf "$t"
+            for sub in latin latin-ext; do
+              for w in 400 500; do
+                for st in normal italic; do
+                  cp package/files/*-"$sub"-"$w"-"$st".woff2 ../fonts/ 2>/dev/null || true
+                done
+              done
+            done
+            cp package/LICENSE ../fonts/LICENSE-"${t%%-[0-9]*}".txt 2>/dev/null || true
+          done
+          cd ..
+          rm -rf work
+          ls -la fonts
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add fonts
+          git commit -m "Add self-hosted fonts"
+          git push
