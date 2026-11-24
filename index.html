@@ -190,6 +190,44 @@
     .photo img { display: block; width: 100%; height: auto; border: 1px solid var(--ink); filter: contrast(1.02); }
     .photo figcaption { margin-top: 10px; font-size: 14px; color: var(--grey); display: flex; gap: 14px; }
     .photo figcaption span { font-family: var(--mono); font-size: 12px; color: var(--ink); padding-top: 2px; }
+    /* conferences by year */
+    .cyear { display: grid; grid-template-columns: 64px 1fr; gap: 16px; padding: 22px 0 6px; border-top: 1px solid var(--ink); }
+    .cyear:first-child { border-top: 0; padding-top: 0; }
+    .cy { font-family: var(--serif); font-size: 1.9rem; line-height: 1; }
+    .conf { padding: 0 0 18px; }
+    .conf + .conf { padding-top: 16px; border-top: 1px solid var(--hair); }
+    .cn { font-weight: 500; }
+    .cm { color: var(--grey); font-size: 14.5px; margin-bottom: 8px; }
+    .roles { list-style: none; margin: 0; padding: 0; }
+    .roles li { display: grid; grid-template-columns: 150px 1fr; gap: 12px; padding: 5px 0; }
+    .role { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: .04em; padding-top: 4px; }
+    .rt { font-family: var(--serif); font-size: 1.15rem; line-height: 1.3; }
+    .rn { display: block; font-family: var(--sans); font-size: 14px; color: var(--grey); margin-top: 2px; }
+    @media (max-width: 760px) {
+      .cyear { grid-template-columns: 1fr; gap: 10px; }
+      .roles li { grid-template-columns: 1fr; gap: 2px; }
+    }
+    /* research blocks */
+    .rblock { padding: 0 0 28px; margin-bottom: 28px; border-bottom: 1px solid var(--hair); }
+    .rk { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: var(--grey); margin-bottom: 6px; }
+    .rblock h4 { font-family: var(--serif); font-weight: 400; font-size: 1.75rem; line-height: 1.15; margin: 0 0 12px; }
+    .rblock p { margin: 0 0 12px; }
+    .read { font-size: 14.5px; color: var(--grey); }
+    .roots { font-size: 14.5px; color: var(--grey); }
+    /* publications */
+    .pubintro { font-family: var(--serif); font-size: 1.3rem; line-height: 1.35; max-width: 60ch; margin: 0 0 22px; }
+    .au { font-size: 14.5px; margin-top: 4px; }
+    .au .tag { margin-left: 10px; }
+    .sum { font-size: 15px; margin-top: 6px; max-width: 64ch; }
+    .pl { font-family: var(--sans) !important; font-size: 14px !important; margin-top: 8px !important; }
+    .entry { scroll-margin-top: 70px; }
+    .t a.tl { background: none; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; text-decoration-color: var(--hair); }
+    .t a.tl:hover { text-decoration-color: var(--ink); color: var(--ink); }
+    .sum { color: var(--grey); font-style: italic; }
+    .kindtag { border-color: var(--grey) !important; color: var(--grey); }
+    .secnote { font-size: 14.5px; color: var(--grey); margin: -2px 0 10px; }
+    .entry.compact .t.serif { font-size: 1.08rem; }
+    .entry.compact { padding: 10px 0; }
     /* contact */
     .contact-big { font-family: var(--serif); font-size: clamp(1.8rem, 4.5vw, 3rem); line-height: 1.1; margin: 0 0 24px; }
     .contact-h { font-family: var(--serif); font-weight: 400; font-size: clamp(2.6rem, 7vw, 5rem); line-height: 1; margin: 0 0 16px; }
@@ -230,8 +268,8 @@
     <nav>
       <a href="#research">Research</a>
       <a href="#publications">Publications</a>
-      <a href="#activities">Activities</a>
       <a href="#cv">CV</a>
+      <a href="#activities">Activities</a>
       <a href="#contact">Contact</a>
     </nav>
   </div>
@@ -247,12 +285,11 @@
       <p class="lede">
         Medical anthropologist. I study how data, software and digital infrastructures
         reshape care, bodies and the governance of health.
-        <span class="ask"><span>Need one of my texts? Just <a class="eml" href="#contact" data-s="Request for a text">write to me</a>.</span></span>
       </p>
       <div class="meta">
         <div><span>Now</span><span>Research Fellow, Primary &amp; Chronic Care Governance — Emilia-Romagna Region</span></div>
         <div><span>PhD</span><span>Global Histories, Cultures, and Politics — University of Bologna, 2025</span></div>
-        <div><span>Network</span><span>Board member, Medical Anthropology Europe (EASA)</span></div>
+        <div><span>Service</span><span>Board member, Medical Anthropology Europe (EASA) · Organising &amp; scientific committee, MAE Conference 2027</span></div>
         <div><span>Based in</span><span>Bologna, Italy</span></div>
       </div>
     </div>
@@ -280,134 +317,140 @@
 
   <section id="research">
     <div class="label"><div class="label-inner"><b>02</b>Research<i>what I work on</i></div></div>
-    <div><ul class="themes">
-      <li><div><strong>Digitisation and datafication of general practice</strong><span>Electronic medical records, algorithmic identities, variable ontologies, re-medicalisation of care.</span></div></li>
-      <li><div><strong>AI in healthcare and epistemic inequalities</strong><span>Medical pluralism, the politics of knowledge in global health, infrastructures of recognition.</span></div></li>
-      <li><div><strong>Governance of chronic and community care</strong><span>Primary care pathways, home care for older adults, the socio-technical production of fragility in welfare services.</span></div></li>
-      <li><div><strong>Health inequalities and action-research</strong><span>Primary Health Care, community development and urban welfare in Bologna.</span></div></li>
-    </ul></div>
+    <div>
+      <div class="rblock">
+        <div class="rk">Doctoral research · 2021–2025</div>
+        <h4>An ethnography of digital general practice</h4>
+        <p>How do electronic medical records change what counts as a body, a diagnosis, a patient?
+        Through three years of fieldwork in general practice clinics in Emilia-Romagna, I followed
+        data from the consultation room to regional health governance. I argue that records do not
+        simply describe patients: they generate “algorithmic identities”, work as instruments of
+        governmentality over patients and doctors alike, and drive a re-medicalisation of primary care.</p>
+        <div class="read">Read: <a href="#p-tracing">Tracing Data (2026)</a> · <a href="#p-corpi">Corpi, digitalizzazione e datificazione (2025)</a> · <a href="#p-cisu">Tra efficienza ed efficacia (2026)</a></div>
+      </div>
+      <div class="rblock">
+        <div class="rk">Current work · 2026–</div>
+        <h4>Governing chronic and community care</h4>
+        <p>With the Emilia-Romagna Region I study how chronic care pathways in primary care are planned
+        and governed, working alongside regional and local health authorities. With the Centre for
+        International and Intercultural Health (CSI) I research home care and equity for older adults
+        in the Rimini district, looking at how welfare information systems turn lived experience into
+        institutional categories such as “fragility”.</p>
+        <div class="read">Work in progress.</div>
+      </div>
+      <div class="rblock">
+        <div class="rk">Emerging direction</div>
+        <h4>AI, medical pluralism and epistemic inequalities</h4>
+        <p>Whose knowledge counts when care is quantified and automated? Building on the special issue
+        I co-edited on pluralism in medical practice, I examine how relying only on quantified
+        information reproduces epistemic hierarchies, and how AI in healthcare risks amplifying them.
+        I convened a panel on this at the EASA 2026 conference in Poznań.</p>
+        <div class="read">Read: <a href="#p-si">Pluralism in Medical Practice (2026)</a> · <a href="#p-editorial">Domesticating Differences (2026)</a></div>
+      </div>
+      <p class="roots">Earlier: action-research on health inequalities and Primary Health Care in Bologna
+      (2020–2023) → <a href="#p-cdj">Community Development Journal (2023)</a> · <a href="#p-lezioni">Lezioni dalla sindemia (2023)</a> · <a href="#p-routledge">Care and Sustainability (2026)</a></p>
+    </div>
   </section>
 
   <section id="publications">
     <div class="label"><div class="label-inner"><b>03</b>Publications<i>what I’ve written</i></div></div>
     <div>
+      <p class="pubintro">My three single-authored works develop the doctoral research from complementary angles:
+      bodies and algorithmic identities (<a href="#p-corpi">AM, 2025</a>), governance and governmentality
+      (<a href="#p-tracing">AAM, 2026</a>), and the re-medicalisation of general practice (<a href="#p-cisu">CISU, 2026</a>).</p>
       <p class="ask" style="margin:0 0 32px;max-width:none"><span>Can’t access a text? Just <a class="eml" href="#contact" data-s="Request for a text">write to me</a>.</span></p>
-      <h3>Journal articles</h3>
+      <h3>Digital health, data and governance</h3>
       <div class="list">
-        <div class="entry">
+        <div class="entry" id="p-tracing">
           <div class="y">2026</div>
           <div>
-            <div class="t serif">Tracing Data in General Practice Clinics: Healthcare Governance and Algorithmic Governmentality</div>
+            <div class="t serif"><a class="tl" href="pub/tracing-data-2026.html">Tracing Data in General Practice Clinics: Healthcare Governance and Algorithmic Governmentality</a></div>
+            <div class="au"><strong>Valoncini, M.</strong><span class="tag">Single-authored</span><span class="tag kindtag">Article</span></div>
             <div class="d"><em>Archivio Antropologico Mediterraneo</em>, XXIX, 28(1).</div>
-            <div class="pl"><a href="http://journals.openedition.org/aam/12128">Read online</a></div>
+            <div class="sum">“This study explores the epistemological intersections within general practice, with particular attention to the implications of quantification and digitisation in the management of public health.”</div>
+            <div class="pl"><a href="pub/tracing-data-2026.html">Abstract &amp; details →</a><a href="http://journals.openedition.org/aam/12128">Read online →</a></div>
           </div>
         </div>
-        <div class="entry">
+        <div class="entry" id="p-corpi">
           <div class="y">2025</div>
           <div>
-            <div class="t serif">Corpi, digitalizzazione e datificazione: la generazione sociotecnica delle ontologie variabili</div>
+            <div class="t serif"><a class="tl" href="pub/corpi-digitalizzazione-2025.html">Corpi, digitalizzazione e datificazione: la generazione sociotecnica delle ontologie variabili</a></div>
+            <div class="au"><strong>Valoncini, M.</strong><span class="tag">Single-authored</span><span class="tag">In Italian</span><span class="tag kindtag">Article</span></div>
             <div class="d">[Bodies, Digitization, and Datafication: The Socio-Technical Generation of Variable Ontologies] · <em>AM. Rivista della Società italiana di antropologia medica</em>, 26(60): 167–199.</div>
-            <div class="pl"><a href="https://www.amantropologiamedica.unipg.it/index.php/am/article/view/756">Read online</a></div>
+            <div class="sum">“The article explores how representations of bodies, health, and illness emerge from sociotechnical configurations intertwining practices, technologies, and knowledge.”</div>
+            <div class="pl"><a href="pub/corpi-digitalizzazione-2025.html">Abstract &amp; details →</a><a href="https://www.amantropologiamedica.unipg.it/index.php/am/article/view/756">Read online →</a></div>
           </div>
         </div>
-        <div class="entry">
-          <div class="y">2023</div>
-          <div>
-            <div class="t serif">Community development and health promotion in contemporary policy: results from an action-research project in Bologna (Italy)</div>
-            <div class="d">Bodini, C., Consoloni, M., D’Avanzo, V., Da Mosto, D., Gerotto, S., Giaimo, S., Girardi, F., Mammana, L., Riccio, M., <strong>Valoncini, M.</strong> · <em>Community Development Journal</em>, 58(4): 614–633.</div>
-            <div class="pl"><a href="https://doi.org/10.1093/cdj/bsad019">DOI</a></div>
-          </div>
-        </div>
-      </div>
-
-      <h3>Edited special issue &amp; editorial</h3>
-      <div class="list">
-        <div class="entry">
+        <div class="entry" id="p-cisu">
           <div class="y">2026</div>
           <div>
-            <div class="t serif">Pluralism in Medical Practice: Situated Knowledge, Decolonial Praxis, and the Ethnography of Care</div>
-            <div class="d">Liu, X., <strong>Valoncini, M.</strong> (eds.) · Special issue, <em>Archivio Antropologico Mediterraneo</em>, XXIX, 28(1).</div>
-            <div class="pl"><a href="https://journals.openedition.org/aam/11501">Issue</a><a href="https://doi.org/10.4000/16cf1">DOI</a></div>
-          </div>
-        </div>
-        <div class="entry">
-          <div class="y">2026</div>
-          <div>
-            <div class="t serif">Domesticating Differences: Medical Pluralism, Epistemic Hierarchies, and the Politics of Knowledge in Global Health</div>
-            <div class="d">Liu, X., <strong>Valoncini, M.</strong> · Editorial, <em>Archivio Antropologico Mediterraneo</em>, XXIX, 28(1).</div>
-            <div class="pl"><a href="https://journals.openedition.org/aam/11501">Read in the issue</a></div>
-          </div>
-        </div>
-      </div>
-
-      <h3>Book chapters</h3>
-      <div class="list">
-        <div class="entry">
-          <div class="y">2026</div>
-          <div>
-            <div class="t serif">Tackling health inequalities and rethinking care: insights from an action-research project in Bologna<span class="tag">Forthcoming</span></div>
-            <div class="d">Consoloni, M., <strong>Valoncini, M.</strong> · In Isetti, G., Messner, A., Pechlaner, H., Piras, E. (eds.), <em>Care and Sustainability: Grounding Transformative Change</em>, Routledge.</div>
-          </div>
-        </div>
-        <div class="entry">
-          <div class="y">2026</div>
-          <div>
-            <div class="t serif">Tra efficienza ed efficacia: la governance digitale e la ri-medicalizzazione della pratica medica</div>
+            <div class="t serif"><a class="tl" href="pub/tra-efficienza-ed-efficacia-2026.html">Tra efficienza ed efficacia: la governance digitale e la ri-medicalizzazione della pratica medica</a></div>
+            <div class="au"><strong>Valoncini, M.</strong><span class="tag">Single-authored</span><span class="tag">In Italian</span><span class="tag kindtag">Chapter</span></div>
             <div class="d">In Costantini, O., Caroselli, S. (eds.), <em>Nuove vie della medicalizzazione</em>, CISU, Roma, pp. 63–119.</div>
+            <div class="sum">“Questo articolo analizza le trasformazioni contemporanee della medicalizzazione a partire da un’indagine etnografica condotta tra il 2021 e il 2024 negli ambulatori di medicina generale dell’Emilia-Romagna.”</div>
+            <div class="pl"><a href="pub/tra-efficienza-ed-efficacia-2026.html">Abstract &amp; details →</a></div>
           </div>
         </div>
-        <div class="entry">
+        <div class="entry" id="p-si">
+          <div class="y">2026</div>
+          <div>
+            <div class="t serif"><a class="tl" href="pub/pluralism-medical-practice-2026.html">Pluralism in Medical Practice: Situated Knowledge, Decolonial Praxis, and the Ethnography of Care</a></div>
+            <div class="au">Liu, X., <strong>Valoncini, M.</strong> (eds.)<span class="tag">Guest editor</span><span class="tag kindtag">Special issue</span></div>
+            <div class="d">Special issue, <em>Archivio Antropologico Mediterraneo</em>, XXIX, 28(1).</div>
+            
+            <div class="pl"><a href="pub/pluralism-medical-practice-2026.html">Details →</a><a href="https://journals.openedition.org/aam/11501">Issue →</a><a href="https://doi.org/10.4000/16cf1">DOI →</a></div>
+          </div>
+        </div>
+        <div class="entry" id="p-editorial">
+          <div class="y">2026</div>
+          <div>
+            <div class="t serif"><a class="tl" href="pub/domesticating-differences-2026.html">Domesticating Differences: Medical Pluralism, Epistemic Hierarchies, and the Politics of Knowledge in Global Health</a></div>
+            <div class="au">Liu, X., <strong>Valoncini, M.</strong><span class="tag">Co-authored</span><span class="tag kindtag">Editorial</span></div>
+            <div class="d">Editorial, <em>Archivio Antropologico Mediterraneo</em>, XXIX, 28(1).</div>
+            
+            <div class="pl"><a href="pub/domesticating-differences-2026.html">Details →</a><a href="https://journals.openedition.org/aam/11894">Read online →</a></div>
+          </div>
+        </div>
+      </div>
+
+      <h3>Health promotion and action-research</h3>
+      <p class="secnote">Collaborative work from the action-research project on health inequalities in Bologna (Centre for International and Intercultural Health, 2020–2023).</p>
+      <div class="list">
+        <div class="entry compact" id="p-cdj">
           <div class="y">2023</div>
           <div>
-            <div class="t serif">Lezioni dalla sindemia: integrazione, prossimità e partecipazione per promuovere equità e salute</div>
-            <div class="d">Bodini, C., Consoloni, M., D’Avanzo, V., Giaimo, S., <strong>Valoncini, M.</strong> · In Castrignanò, M., Rimondi, T. (eds.), <em>Bologna dopo la pandemia</em>, FrancoAngeli, pp. 68–85.</div>
-            <div class="pl"><a href="https://library.oapen.org/handle/20.500.12657/60518">Open access book</a></div>
+            <div class="t serif"><a class="tl" href="pub/community-development-2023.html">Community development and health promotion in contemporary policy: results from an action-research project in Bologna (Italy)</a></div>
+            <div class="au">Bodini, C., Consoloni, M., D’Avanzo, V., Da Mosto, D., Gerotto, S., Giaimo, S., Girardi, F., Mammana, L., Riccio, M., <strong>Valoncini, M.</strong><span class="tag">Co-authored</span><span class="tag kindtag">Article</span></div>
+            <div class="d"><em>Community Development Journal</em>, 58(4): 614–633.</div>
+            
+            <div class="pl"><a href="pub/community-development-2023.html">Details →</a><a href="https://doi.org/10.1093/cdj/bsad019">DOI →</a></div>
           </div>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="activities">
-    <div class="label"><div class="label-inner"><b>04</b>Activities</div></div>
-    <div>
-      <h3>Academic service</h3>
-      <div class="list">
-        <div class="entry"><div class="y">2025–</div><div><div class="t">Board member, Medical Anthropology Europe (MAE / EASA)</div><div class="d">Term 2025–2027; previously MAYS representative on the board (2024).</div></div></div>
-        <div class="entry"><div class="y">2023–25</div><div><div class="t">Co-coordinator, Medical Anthropology Young Scholars (MAYS / EASA)</div><div class="d">Co-organiser of the 15th (Bologna 2024) and 16th (Tilburg 2025) MAYS Annual Meetings.</div></div></div>
-        <div class="entry"><div class="y">2025</div><div><div class="t">Member of the Scientific Committee, MAE Conference Vienna 2025</div><div class="d">Medical Anthropology Europe Conference “Redefinitions of Health and Well-being”, Vienna, 16–19 September.</div></div></div>
-        <div class="entry"><div class="y">2024–</div><div><div class="t">Editorial Board, <em>Antropologia e Teatro</em></div></div></div>
-      </div>
-
-      <h3>Conferences co-organised</h3>
-      <div class="list">
-        <div class="entry"><div class="y">2025</div><div><div class="t">V Convegno SIAM — Antropologia e diritto alla salute</div><div class="d">Italian Society of Medical Anthropology · Bologna, 16–18 January · Organising committee.</div></div></div>
-        <div class="entry"><div class="y">2025</div><div><div class="t">16th MAYS Annual Meeting</div><div class="d">Medical Anthropology Young Scholars (EASA) · Tilburg, 30 June – 2 July · Co-organiser.</div></div></div>
-        <div class="entry"><div class="y">2024</div><div><div class="t">15th MAYS Annual Meeting</div><div class="d">Medical Anthropology Young Scholars (EASA) · Bologna, 9–11 July · Co-organiser.</div></div></div>
-      </div>
-
-      <h3>Panels &amp; plenaries organised</h3>
-      <div class="list">
-        <div class="entry"><div class="y">2026</div><div><div class="t">Epistemic inequalities and global perspectives of medical anthropology’s interrogation of AI in healthcare</div><div class="d">Panel · EASA Biennial Conference, Poznań. Also chair of the MAYS panel.</div></div></div>
-        <div class="entry"><div class="y">2025</div><div><div class="t">[MAYS] Method, Power, and Plurality: Repositioning Medical Anthropology for New Challenges<span class="tag">Plenary</span></div><div class="d">MAYS plenary session, organiser and chair · Medical Anthropology Europe Conference “Redefinitions of Health and Well-being”, Vienna, 16–19 September.</div></div></div>
-        <div class="entry"><div class="y">2024</div><div><div class="t">MAYS panels at EASA Barcelona, EASST-4S Amsterdam and Anthropology &amp; Education London</div><div class="d">Panel organiser; also chair in Amsterdam.</div></div></div>
-        <div class="entry"><div class="y">2023</div><div><div class="t">Narrating the uncertainty of digitalised health and illness</div><div class="d">Panel · 16th SIEF Congress, Brno.</div></div></div>
-      </div>
-
-      <h3>Selected talks</h3>
-      <div class="list">
-        <div class="entry"><div class="y">2025</div><div><div class="t">Algorithmic identities and the digitalization of care: an ethnography of General Practice in Italy</div><div class="d">Medical Anthropology Europe Conference, Vienna.</div></div></div>
-        <div class="entry"><div class="y">2023</div><div><div class="t">From outpatient clinic to health policy, an ethnography of data</div><div class="d">AAA / CASCA Annual Meeting, Toronto · Panel “Algorithmic governance in policy processes”.</div></div></div>
-        <div class="entry"><div class="y">2023</div><div><div class="t">Unveiling the Human and Non-Human Network of Healthcare in Italy: An Anthropological Research of Data in Medicine</div><div class="d">4S Annual Meeting, Honolulu.</div></div></div>
-        <div class="entry"><div class="y">2023</div><div><div class="t">Un-official care practices: ethnography of the (smart)phone life of General Practitioners</div><div class="d">ASA Conference, London.</div></div></div>
-        <div class="entry"><div class="y">2023</div><div><div class="t">La salute al centro delle politiche: lo sguardo antropologico sulle trasformazioni del welfare urbano, tra limiti e potenzialità</div><div class="d">IV Convegno SIAM — Italian Society of Medical Anthropology, Naples.</div></div></div>
-        <div class="entry"><div class="y">2022</div><div><div class="t">Tackling health inequalities in (post)pandemic times: an anthropological overview on the welfare and healthcare crisis seen through the city of Bologna (Italy)</div><div class="d">EASA Biennial Conference, Belfast.</div></div></div>
+        <div class="entry compact" id="p-routledge">
+          <div class="y">2026</div>
+          <div>
+            <div class="t serif"><a class="tl" href="pub/tackling-health-inequalities-2026.html">Tackling health inequalities and rethinking care: insights from an action-research project in Bologna</a></div>
+            <div class="au">Consoloni, M., <strong>Valoncini, M.</strong><span class="tag">Co-authored</span><span class="tag">Forthcoming</span><span class="tag kindtag">Chapter</span></div>
+            <div class="d">In Isetti, G., Messner, A., Pechlaner, H., Piras, E. (eds.), <em>Care and Sustainability: Grounding Transformative Change</em>, Routledge.</div>
+            <div class="pl"><a href="pub/tackling-health-inequalities-2026.html">Details →</a></div>
+          </div>
+        </div>
+        <div class="entry compact" id="p-lezioni">
+          <div class="y">2023</div>
+          <div>
+            <div class="t serif"><a class="tl" href="pub/lezioni-dalla-sindemia-2023.html">Lezioni dalla sindemia: integrazione, prossimità e partecipazione per promuovere equità e salute</a></div>
+            <div class="au">Bodini, C., Consoloni, M., D’Avanzo, V., Giaimo, S., <strong>Valoncini, M.</strong><span class="tag">Co-authored</span><span class="tag">In Italian</span><span class="tag kindtag">Chapter</span></div>
+            <div class="d">In Castrignanò, M., Rimondi, T. (eds.), <em>Bologna dopo la pandemia</em>, FrancoAngeli, pp. 68–85.</div>
+            
+            <div class="pl"><a href="pub/lezioni-dalla-sindemia-2023.html">Details →</a><a href="https://library.oapen.org/handle/20.500.12657/60518">Open access book →</a></div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
   <section id="cv">
-    <div class="label"><div class="label-inner"><b>05</b>CV<i>the short version</i></div></div>
+    <div class="label"><div class="label-inner"><b>04</b>CV<i>positions, education, grants</i></div></div>
     <div>
       <h3>Positions</h3>
       <div class="list">
@@ -434,6 +477,79 @@
         <div class="entry"><div class="y">2019–26</div><div><div class="t">Leila — La Biblioteca degli Oggetti</div><div class="d">Board member of the third-sector association behind Italy’s first library of things.</div></div></div>
       </div>
 
+    </div>
+  </section>
+
+  <section id="activities">
+    <div class="label"><div class="label-inner"><b>05</b>Activities<i>service, conferences, roles</i></div></div>
+    <div>
+      <h3>Academic service</h3>
+      <div class="list">
+        <div class="entry"><div class="y">2025–</div><div><div class="t">Board member, Medical Anthropology Europe (MAE / EASA)</div><div class="d">Term 2025–2027; previously MAYS representative on the board (2024).</div></div></div>
+        <div class="entry"><div class="y">2023–25</div><div><div class="t">Co-coordinator, Medical Anthropology Young Scholars (MAYS / EASA)</div><div class="d">Co-organiser of the 15th (Bologna 2024) and 16th (Tilburg 2025) MAYS Annual Meetings.</div></div></div>
+        <div class="entry"><div class="y">2024–</div><div><div class="t">Editorial Board, <em>Antropologia e Teatro</em></div></div></div>
+      </div>
+
+      <h3>Conferences organised</h3>
+      <div class="list">
+        <div class="entry"><div class="y">2027</div><div><div class="t">Medical Anthropology Europe (MAE) Conference<span class="tag">Upcoming</span></div><div class="d">“Affective transitions: critical perspectives on change in planetary and care frontiers” · Copenhagen, 17–20 August 2027 · Organising committee and scientific committee.</div></div></div>
+        <div class="entry"><div class="y">2025</div><div><div class="t">V Convegno SIAM, Italian Society of Medical Anthropology</div><div class="d">“Antropologia e diritto alla salute” · Bologna, 16–18 January · Organising committee.</div></div></div>
+        <div class="entry"><div class="y">2025</div><div><div class="t">16th MAYS Annual Meeting</div><div class="d">Medical Anthropology Young Scholars (EASA) · Tilburg, 30 June – 2 July · Co-organiser.</div></div></div>
+        <div class="entry"><div class="y">2024</div><div><div class="t">15th MAYS Annual Meeting</div><div class="d">Medical Anthropology Young Scholars (EASA) · Bologna, 9–11 July · Co-organiser.</div></div></div>
+      </div>
+
+      <h3>Conferences: panels, chairs &amp; papers</h3>
+      <div class="confs">
+        <div class="cyear"><div class="cy">2026</div><div>
+          <div class="conf"><div class="cn">EASA Biennial Conference</div><div class="cm">“Anthropology: Possibilities in a Polarised World” · Poznań, 21–24 July</div><ul class="roles">
+            <li><span class="role">Panel convenor</span><span class="rt">Epistemic inequalities and global perspectives of medical anthropology’s interrogation of AI in healthcare</span></li>
+            <li><span class="role">Chair</span><span class="rt">[MAYS] Standing on the Shoulders of Giants? Intergenerational Critique and Epistemological Vigilance in Medical Anthropology</span></li>
+          </ul></div>
+        </div></div>
+        <div class="cyear"><div class="cy">2025</div><div>
+          <div class="conf"><div class="cn">Medical Anthropology Europe (MAE) Conference</div><div class="cm">“Redefinitions of Health and Well-being” · Vienna, 16–19 September</div><ul class="roles">
+            <li><span class="role">Plenary · organiser &amp; chair</span><span class="rt">[MAYS] Method, Power, and Plurality: Repositioning Medical Anthropology for New Challenges</span></li>
+            <li><span class="role">Paper</span><span class="rt">Algorithmic identities and the digitalization of care: an ethnography of General Practice in Italy<span class="rn">Panel “Bridging the Divide: Connecting Humans and Technology in Algorithmic Cultures”</span></span></li>
+            <li><span class="role">Scientific committee</span><span class="rt">Member of the conference’s scientific committee</span></li>
+          </ul></div>
+        </div></div>
+        <div class="cyear"><div class="cy">2024</div><div>
+          <div class="conf"><div class="cn">EASA Biennial Conference</div><div class="cm">“Doing and Undoing with Anthropology” · Barcelona, 23–27 July</div><ul class="roles">
+            <li><span class="role">Panel convenor</span><span class="rt">[MAYS] Reflecting on the Epistemological Effect of Doing Medical Anthropology</span></li>
+          </ul></div>
+          <div class="conf"><div class="cn">EASST-4S Conference</div><div class="cm">“Making and Doing Transformations” · Amsterdam, 16–19 July</div><ul class="roles">
+            <li><span class="role">Panel convenor &amp; chair</span><span class="rt">[MAYS] The Dynamic Landscape of Medical Anthropology: Scientific Expertise and Public Engagement in the Transformation of Disciplinary Boundaries</span></li>
+          </ul></div>
+          <div class="conf"><div class="cn">Anthropology and Education Conference</div><div class="cm">London, 25–28 June</div><ul class="roles">
+            <li><span class="role">Panel convenor</span><span class="rt">[MAYS] Exploring the Dynamic Landscape of Medical Anthropology: Expertise and Public Engagement in the Transformation of Disciplinary Boundaries</span></li>
+          </ul></div>
+        </div></div>
+        <div class="cyear"><div class="cy">2023</div><div>
+          <div class="conf"><div class="cn">AAA / CASCA Annual Meeting</div><div class="cm">American Anthropological Association &amp; Canadian Anthropology Society · Toronto, 15–18 November</div><ul class="roles">
+            <li><span class="role">Paper</span><span class="rt">From outpatient clinic to health policy, an ethnography of data<span class="rn">Panel “Algorithmic governance in policy processes”</span></span></li>
+          </ul></div>
+          <div class="conf"><div class="cn">4S Annual Meeting</div><div class="cm">Society for Social Studies of Science · “Sea, Sky, and Land” · Honolulu, 8–11 November</div><ul class="roles">
+            <li><span class="role">Paper</span><span class="rt">Unveiling the Human and Non-Human Network of Healthcare in Italy: An Anthropological Research of Data in Medicine<span class="rn">Panel “STS and policy making (Health) II”</span></span></li>
+          </ul></div>
+          <div class="conf"><div class="cn">16th SIEF Congress</div><div class="cm">“Living Uncertainty” · Brno, 7–10 June</div><ul class="roles">
+            <li><span class="role">Panel convenor</span><span class="rt">Narrating the uncertainty of digitalised health and illness</span></li>
+          </ul></div>
+          <div class="conf"><div class="cn">9th STS Italia Conference</div><div class="cm">Bologna, 28–30 June</div><ul class="roles">
+            <li><span class="role">Paper</span><span class="rt">From outpatient clinic to health policy, an ethnography of data<span class="rn">Panel “Boundary struggles: truth, interest and epistemic authority in a changing world”</span></span></li>
+          </ul></div>
+        </div></div>
+        <div class="cyear"><div class="cy">2022</div><div>
+          <div class="conf"><div class="cn">EASA Biennial Conference</div><div class="cm">“Transformation, Hope and the Commons” · Belfast, 26–29 July</div><ul class="roles">
+            <li><span class="role">Paper</span><span class="rt">Tackling health inequalities in (post)pandemic times: an anthropological overview on the welfare and healthcare crisis seen through the city of Bologna (Italy)<span class="rn">MAYS panel “Grassroots Responses to Healthcare Crisis”</span></span></li>
+          </ul></div>
+          <div class="conf"><div class="cn">EURAC, Time to Care</div><div class="cm">“Immaginare una società che si prende cura” · Merano, 10 June</div><ul class="roles">
+            <li><span class="role">Paper</span><span class="rt">La crisi di un sistema imperfetto: le disuguaglianze in salute e la risposta del welfare durante la pandemia</span></li>
+          </ul></div>
+          <div class="conf"><div class="cn">IUHPE 24th World Conference on Health Promotion</div><div class="cm">Montréal (online), 15–19 May</div><ul class="roles">
+            <li><span class="role">Paper</span><span class="rt">Equity and the right to health: a multi-method interdisciplinary action-research to map and tackle health inequities in the city of Bologna (Italy)<span class="rn">Session “Using creative strategies for citizen engagement”</span></span></li>
+          </ul></div>
+        </div></div>
+      </div>
     </div>
   </section>
 
